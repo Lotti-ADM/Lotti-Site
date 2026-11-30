@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useId, useRef, useState } from "react";
+import { startTransition, useActionState, useId, useRef, useState } from "react";
 import { CheckCircle2, ArrowRight, ArrowLeft } from "lucide-react";
 import { type DemoFormState, scheduleDemo } from "@/app/actions/schedule-demo";
 import { form as copy } from "@/content/landing";
@@ -45,13 +45,22 @@ export function DemoForm() {
     </div>;
   }
 
-  return <form action={action} noValidate aria-busy={pending} className="demo-quiz rounded-[28px] bg-white p-6 text-[#14251c] shadow-xl sm:p-8"
+  // Sem `action` no <form>: o React 19 reseta o formulário após cada resposta
+  // do servidor, o que desmarcava as opções do quiz e a autorização no DOM
+  // (o estado continuava preenchido) e o reenvio chegava vazio ao servidor.
+  // O envio sai do estado, a fonte única dos valores.
+  return <form noValidate aria-busy={pending} className="demo-quiz rounded-[28px] bg-white p-6 text-[#14251c] shadow-xl sm:p-8"
     onSubmit={event => {
-      if (pending) { event.preventDefault(); return; }
-      if (step < 3) { event.preventDefault(); next(); return; }
+      event.preventDefault();
+      if (pending) return;
+      if (step < 3) { next(); return; }
       const result = demoSchema.safeParse(values);
-      if (!result.success) {
-        event.preventDefault();
+      if (result.success) {
+        const data = new FormData();
+        for (const [field, value] of Object.entries(values)) data.set(field, value);
+        data.set("empresa", String(new FormData(event.currentTarget).get("empresa") ?? ""));
+        startTransition(() => action(data));
+      } else {
         const found: Partial<Record<Field, string>> = {};
         for (const issue of result.error.issues) found[issue.path[0] as Field] ??= issue.message;
         setErrors(found);

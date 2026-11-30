@@ -49,7 +49,7 @@ export function DemoForm() {
   // do servidor, o que desmarcava as opções do quiz e a autorização no DOM
   // (o estado continuava preenchido) e o reenvio chegava vazio ao servidor.
   // O envio sai do estado, a fonte única dos valores.
-  return <form noValidate aria-busy={pending} className="demo-quiz rounded-[28px] bg-white p-6 text-[#14251c] shadow-xl sm:p-8"
+  return <form method="post" noValidate aria-busy={pending} className="demo-quiz rounded-[28px] bg-white p-6 text-[#14251c] shadow-xl sm:p-8"
     onSubmit={event => {
       event.preventDefault();
       if (pending) return;

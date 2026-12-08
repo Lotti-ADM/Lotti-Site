@@ -54,54 +54,11 @@ export const comparisonFeatures = [
   { category: "atendimento", label: "Onboarding", essencial: "Não incluído", profissional: "Não incluído", imobiliaria: "Orientado" },
 ];
 
+// Pedido do gestor (08/12): só as cinco de maior impacto. Respostas curtas (até 3 linhas no celular).
 export const pricingFAQ = [
-  { question: "E se o interessado quiser falar com o corretor?", answer: "O atendimento deve permitir que a pessoa peça ajuda humana. Na implantação, combinamos com você quando interromper a qualificação e como encaminhar o contexto para a equipe." },
-  { question: "O agente serve para compra e aluguel?", answer: "A qualificação considera os dois objetivos. As perguntas devem se adaptar à procura: região, orçamento, tipo de imóvel, características e prazo. As regras são definidas com a sua operação." },
-  { question: "Ele confirma preço e disponibilidade do imóvel?", answer: "O corretor confirma valores, despesas e disponibilidade antes de apresentar uma oferta. O agente organiza o que a pessoa procura; não deve inventar informações sobre imóveis." },
-  { question: "O que significa qualificar um lead?", answer: "É entender a necessidade de quem demonstrou interesse: compra ou aluguel, região, orçamento, tipo de imóvel e prazo. O resultado é um resumo para orientar o trabalho do corretor." },
-  { question: "O agente já começa a responder após a contratação?", answer: "O agente está em implantação. A ativação exige configuração do canal e validação do atendimento com a equipe Lotti. Confirme as condições e o prazo de ativação antes de contratar." },
-  { question: "A IA escolhe o imóvel ou fecha a venda?", answer: "O agente apoia a qualificação inicial. O corretor procura opções, verifica disponibilidade, conduz visitas e negocia com o cliente. A qualificação não garante uma venda." },
-  { question: "O agente de IA está incluído no preço?", answer: "Sim. Todos os planos incluem a plataforma e a franquia mensal de atendimento por IA: 100 leads no Atende, 250 no Completo e 600 no White Label. O agente entende região, orçamento, preferências e prazo e organiza um resumo para o corretor." },
-  { question: "O que conta como lead atendido?", answer: "Um contato que responde e inicia a qualificação. Mensagens e retomadas da mesma pessoa no mesmo mês não são novos leads. Spam, mensagens sem resposta e falhas do sistema não entram na franquia." },
-  { question: "E quando a franquia de leads acabar?", answer: "Você pode contratar capacidade adicional ou mudar de plano. Não há cobrança automática de excedente sem sua autorização." },
-  {
-    question: "Quando acontece a migração do Atende para o Completo?",
-    answer:
-      "A migração acontece quando o cliente ultrapassa os limites do plano Atende.",
-  },
-  {
-    question: "O que significa um item ativo?",
-    answer:
-      "Os limites de imóveis e contratos de aluguel consideram os itens ativos na operação.",
-  },
-  {
-    question: "Quais recursos não têm limite?",
-    answer:
-      "Nos planos Atende e Completo, CRM, clientes, funil e lançamentos financeiros não têm limite.",
-  },
-  {
-    question: "Como posso pagar a assinatura?",
-    answer:
-      "O checkout aceita cartão com cobrança mensal ou Pix anual, no valor equivalente a 10 mensalidades, com 12 meses de acesso. O pagamento é processado com segurança pelo Asaas.",
-  },
-  {
-    question: "Como recebo meu acesso depois do pagamento?",
-    answer:
-      "Após a confirmação, o link para criar a senha é enviado ao mesmo e-mail informado no checkout. Esse e-mail é o único autorizado a iniciar o onboarding.",
-  },
-  {
-    question: "A integração com Asaas está incluída?",
-    answer:
-      "A integração com Asaas está incluída nos planos Atende e Completo, conforme os benefícios de cada plano.",
-  },
-  {
-    question: "Posso cancelar a assinatura quando quiser?",
-    answer:
-      "Sim. No plano mensal no cartão de crédito, você pode cancelar a qualquer momento sem qualquer multa ou período de fidelidade. As cobranças futuras são interrompidas e o acesso permanece ativo até o fim do ciclo mensal vigente.",
-  },
-  {
-    question: "Como funciona a garantia de reembolso (7 dias)?",
-    answer:
-      "Garantimos 100% de reembolso integral caso você solicite o cancelamento em até 7 dias corridos após a contratação, em estrito cumprimento ao art. 49 do Código de Defesa do Consumidor. A solicitação pode ser feita via WhatsApp ou e-mail de suporte.",
-  },
+  { question: "O agente de IA está incluído no preço?", answer: "Sim. Todo plano inclui a franquia de IA: 100 leads/mês no Atende, 250 no Completo e 600 no White Label, após validação." },
+  { question: "O agente serve para compra e aluguel?", answer: "Sim. O agente pergunta se a pessoa quer comprar ou alugar e adapta a conversa: região, orçamento, tipo de imóvel e prazo." },
+  { question: "E se o interessado quiser falar com o corretor?", answer: "Ele pode pedir atendimento humano. Você recebe o resumo do que já foi conversado e continua sem repetir perguntas." },
+  { question: "Posso cancelar a assinatura quando quiser?", answer: "No mensal, sim: sem multa e com acesso até o fim do mês pago. No anual, a renovação para e o acesso segue até os 12 meses." },
+  { question: "Como funciona a garantia de reembolso (7 dias)?", answer: "Se pedir em até 7 dias corridos após a contratação, devolvemos 100% do valor, pelo WhatsApp ou e-mail de suporte." },
 ] as const;

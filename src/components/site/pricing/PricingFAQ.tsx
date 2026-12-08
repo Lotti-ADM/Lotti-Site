@@ -67,7 +67,7 @@ export function PricingFAQ() {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className={`max-w-[70ch] pb-7 pl-14 pr-12 text-muted transition-transform duration-500 sm:pl-[4.5rem] ${isOpen ? "translate-y-0" : "-translate-y-2"}`}>{faq.answer}</p>
+                      <p className={`max-w-[70ch] pb-7 pl-14 pr-2 text-muted sm:pr-12 transition-transform duration-500 sm:pl-[4.5rem] ${isOpen ? "translate-y-0" : "-translate-y-2"}`}>{faq.answer}</p>
                     </div>
                   </div>
                 </div>

@@ -57,9 +57,7 @@ export default function TermosPage() {
                 </h2>
                 <p className="mt-3">
                   Estes Termos de Uso regulam o acesso e a utilização dos serviços fornecidos pela{" "}
-                  <strong className="text-ink">Lotti</strong> (inscrita no CNPJ sob o nº{" "}
-                  {footer.legal.cnpj.replace("CNPJ ", "")}), doravante denominada simplesmente{" "}
-                  <strong className="text-ink">Lotti</strong> ou{" "}
+                  <strong className="text-ink">Lotti</strong>, doravante denominada{" "}
                   <strong className="text-ink">Contratada</strong>, por meio de sua plataforma web hospedada no
                   domínio <strong className="text-ink">{siteConfig.domain}</strong> e subdomínios associados.
                 </p>

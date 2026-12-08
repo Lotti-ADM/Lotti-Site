@@ -132,7 +132,6 @@ export function Footer() {
           <p className="text-small text-white/40">{siteConfig.tagline}</p>
         </div>
         <div className="mt-5 flex flex-wrap items-center justify-start gap-x-4 gap-y-2 border-t border-white/8 pt-5 text-[0.75rem] leading-5 text-white/40">
-          <span>{footer.legal.cnpj}</span>
           <a href={`mailto:${footer.legal.email}`} className="transition-colors hover:text-paper">
             {footer.legal.email}
           </a>

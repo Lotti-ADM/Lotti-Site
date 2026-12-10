@@ -7,10 +7,10 @@ import { useRef } from "react";
 import { useDemoLoop } from "@/components/site/useDemoLoop";
 
 const messages = [
-  { from: "Interessado", text: "Estou procurando um apartamento para alugar, com dois quartos." },
-  { from: "Agente Lotti", text: "Em qual região você gostaria de morar? E qual valor total por mês faz sentido para você, incluindo condomínio?" },
-  { from: "Interessado", text: "Na região central, até R$ 2.800 no total. Preciso de uma vaga e quero mudar em até dois meses." },
-  { from: "Agente Lotti", text: "Entendi: dois quartos, uma vaga e até R$ 2.800 com condomínio, na região central. Vou organizar essas informações para o corretor pesquisar as opções com você." },
+  { from: "Interessado", text: "Procuro apartamento para alugar, com dois quartos." },
+  { from: "Agente Lotti", text: "Qual região você prefere? E até quanto por mês, com condomínio?" },
+  { from: "Interessado", text: "Centro, até R$ 2.800 no total. Preciso de vaga e quero mudar em até dois meses." },
+  { from: "Agente Lotti", text: "Entendi: dois quartos, uma vaga e até R$ 2.800 com condomínio, no centro. Vou passar isso ao corretor." },
 ] as const;
 
 const summary = [
@@ -37,9 +37,8 @@ export function AgentExample() {
         <SectionHeading
           eyebrow="O agente na conversa"
           title="De uma mensagem solta a uma procura bem definida."
-          lead="Veja como as perguntas podem ajudar o interessado a explicar o que precisa e o corretor a saber por onde começar."
+          lead="Perguntas certas podem ajudar o interessado a explicar o que precisa e mostrar ao corretor por onde começar."
         />
-        <p className="mt-5 text-small text-muted">Exemplo ilustrativo com dados fictícios. Não é uma conversa real nem uma demonstração ao vivo.</p>
         <div className="mt-10 grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
           <article className="rounded-3xl border border-line bg-surface p-5 sm:p-8">
             <h3 className="mb-7 flex items-center gap-3 text-h3 text-ink">
@@ -92,12 +91,11 @@ export function AgentExample() {
             </dl>
             <div className="mt-5 border-t border-line pt-5">
               <p className="flex items-center gap-2 font-semibold text-forest"><ArrowRight className="h-4 w-4" aria-hidden="true" /> Próximo passo do corretor</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">Confirmar os detalhes, pesquisar imóveis disponíveis e apresentar as opções ao cliente. A decisão e a negociação continuam com você.</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">Confirmar detalhes, buscar imóveis e apresentar as opções. A negociação continua com você.</p>
             </div>
           </article>
         </div>
         <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-xl text-small text-muted">O atendimento é preparado com a sua operação. O agente está em implantação e depende de configuração e validação antes da ativação.</p>
           <Button href="#demo" arrow>Conversar sobre minha operação</Button>
         </div>
       </div>

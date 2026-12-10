@@ -120,6 +120,20 @@ for (const pagina of ["/", "/planos"]) {
   });
 }
 
+for (const pagina of ["/", "/planos"]) {
+  test(`FAQ com exatamente 5 perguntas (tela e schema) em ${pagina}`, async () => {
+    const { body } = await get(pagina);
+    // Pedido do gestor (08/12): só as melhores, no máximo cinco.
+    assert.equal((body.match(/>F\.\d\d</g) ?? []).length, 5);
+    assert.equal((body.match(/"@type":"Question"/g) ?? []).length, 5);
+  });
+}
+
+test("LP sem o aviso de exemplo ilustrativo", async () => {
+  const { body } = await get("/");
+  assert.doesNotMatch(body, /exemplo ilustrativo/i);
+});
+
 test("animações pausam fora da tela para a página não travar", async () => {
   const ler = (p) => readFile(new URL(p, import.meta.url), "utf8");
   const hook = await ler("../src/components/site/useDemoLoop.ts");
@@ -226,7 +240,7 @@ test("apresenta os limites comerciais revisados nos três planos", async () => {
   assert.equal(response.status, 200);
   for (const content of [
     "Leads atendidos pela IA", "100/mês", "250/mês", "600/mês",
-    "Até 250", "Até 1500", "Sem limite", "Agente de IA para atendimento e qualificação de leads",
+    "Até 50", "Até 150", "Até 100", "Sem limite", "Agente de IA para atendimento e qualificação de leads",
   ]) {
     assert.ok(body.includes(content), `faltando conteúdo do plano: ${content}`);
   }
@@ -330,7 +344,14 @@ test("mostra os dados empresariais abaixo do rodapé", async () => {
     "utf8",
   );
 
-  assert.match(landing, /64\.279\.344\/0001-64/);
+  const termos = await readFile(
+    new URL("../src/app/termos/page.tsx", import.meta.url),
+    "utf8",
+  );
+  // O CNPJ saiu do rodapé e dos Termos (pedido de 08/12).
+  for (const fonte of [landing, footer, termos]) {
+    assert.doesNotMatch(fonte, /64\.279\.344|legal\.cnpj/);
+  }
   assert.match(landing, /trindadeprobusiness@gmail\.com/i);
   assert.match(landing, /\+55 62 99337-0740/);
   assert.match(footer, /flex flex-col gap-3 border-t border-white\/8 pt-8 sm:flex-row/);
@@ -451,8 +472,8 @@ test("leva cada plano mensal para o checkout", async () => {
   assert.match(body, /\/checkout\?plano=profissional/);
   assert.match(body, /\/checkout\?plano=imobiliaria/);
   assert.match(body, />Assinar agora</);
-  assert.match(body, /Até 250/);
-  assert.match(body, /Até 1500/);
+  assert.match(body, /Até 50/);
+  assert.match(body, /Até 150/);
   assert.match(body, /Sem limite/);
   assert.doesNotMatch(body, /Faturado .* por ano|Economize 2 meses|Teste grátis por 14 dias/);
 });
@@ -473,7 +494,7 @@ test("renderiza cartão à esquerda e Pix anual com 10 mensalidades", async () =
   assert.match(body, /R\$\s*399,00/);
   assert.match(body, /único endereço autorizado a criar a senha inicial/);
   assert.match(body, /Processado com segurança pelo Asaas/);
-  assert.match(body, /Imóveis: Até 1500 · Contratos de aluguel: Até 30/);
+  assert.match(body, /Imóveis: Até 150 · Contratos de aluguel: Até 100/);
   assert.match(body, /Fachadas Inteligentes: Até 60/);
   assert.match(body, /renovação anual/i);
   assert.doesNotMatch(body, /Card Holder|Expiration Date|Complete all fields/);

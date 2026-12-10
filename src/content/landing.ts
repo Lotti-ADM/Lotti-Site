@@ -33,7 +33,7 @@ export const nav = [
 export const hero = {
   eyebrow: "Gestão imobiliária inteligente",
   headline: ["A IA qualifica seus leads.", "Você encontra o imóvel."],
-  lead: "Um agente de IA para conversar com quem procura um imóvel, entender região, orçamento e preferências e preparar um resumo para você continuar o atendimento. Tudo junto da sua plataforma imobiliária.",
+  lead: "Um agente de IA conversa com quem procura imóvel e prepara um resumo para você continuar o atendimento.",
   capabilities: [
     "CRM imobiliário",
     "Gestão de imóveis",
@@ -54,7 +54,7 @@ export const hero = {
 export const problem = {
   eyebrow: "Menos perguntas repetidas. Mais contexto.",
   title: "Entre uma visita e outra, quem entende o novo interessado?",
-  lead: "Enquanto você acompanha uma visita, chegam perguntas sobre preço, região e condições. O agente foi pensado para conduzir essa conversa inicial e organizar a necessidade antes de você assumir.",
+  lead: "Durante a sua visita, o agente pode conduzir a conversa inicial e organizar a procura.",
   columns: { before: "Como é hoje", after: "Com a Lotti" },
   rows: [
     {
@@ -191,22 +191,22 @@ export const howItWorks = {
     {
       title: "Prepare o atendimento com a equipe",
       description:
-        "Na implantação, defina o canal, as perguntas e o momento de passar a conversa ao corretor. A ativação depende da configuração e validação do atendimento.",
+        "Defina canal, perguntas e quando passar a conversa ao corretor. A ativação vem após a validação.",
     },
     {
       title: "Entenda o que a pessoa procura",
       description:
-        "O agente conversa com o interessado sobre compra ou aluguel, região, orçamento e características desejadas, usando linguagem simples.",
+        "O agente pergunta sobre compra ou aluguel, região, orçamento e características, em linguagem simples.",
     },
     {
       title: "Receba um resumo da necessidade",
       description:
-        "As respostas formam um perfil de procura com preferências, prazo e informações que ainda precisam ser confirmadas.",
+        "As respostas viram um perfil com preferências, prazo e pontos a confirmar.",
     },
     {
       title: "Encontre opções e continue o atendimento",
       description:
-        "Com o contexto em mãos, o corretor pesquisa os imóveis adequados, confirma os detalhes e combina os próximos passos com o cliente.",
+        "Com o contexto, o corretor busca imóveis, confirma detalhes e combina os próximos passos.",
     },
   ],
 } as const;
@@ -277,6 +277,7 @@ export const form = {
   ],
   submit: "Agendar demonstração",
   submitting: "Enviando…",
+  networkError: "Não foi possível enviar agora. Confira sua conexão e tente de novo.",
   whatsappAlt: "Prefiro falar no WhatsApp",
   success: {
     title: "Recebemos seu pedido.",
@@ -299,7 +300,6 @@ export const footer = {
   description:
     "Qualificação de leads com IA e gestão imobiliária no mesmo lugar. Entenda a procura do cliente e organize o trabalho do primeiro contato ao contrato.",
   legal: {
-    cnpj: "CNPJ 64.279.344/0001-64",
     email: "trindadeprobusiness@gmail.com",
     phone: "+55 62 99337-0740",
   },

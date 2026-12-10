@@ -1,11 +1,12 @@
 "use client";
 
-import { useActionState, useId, useRef, useState } from "react";
+import { startTransition, useActionState, useId, useRef, useState } from "react";
 import { CheckCircle2, ArrowRight, ArrowLeft } from "lucide-react";
 import { type DemoFormState, scheduleDemo } from "@/app/actions/schedule-demo";
 import { form as copy } from "@/content/landing";
 import { contactConsent, quizQuestions } from "@/content/demo-quiz";
 import { demoSchema } from "@/lib/demo-validation";
+import { createDemoSubmitter } from "@/lib/demo-submit";
 import { whatsappUrl } from "@/config/site";
 
 const initialState: DemoFormState = { status: "idle" };
@@ -13,7 +14,16 @@ const emptyValues = { name: "", whatsapp: "", email: "", creci: "", portfolio: "
 type Field = keyof typeof emptyValues;
 
 export function DemoForm() {
-  const [state, action, pending] = useActionState(scheduleDemo, initialState);
+  const [submitter] = useState(() => createDemoSubmitter({
+    send: scheduleDemo,
+    push: event => {
+      const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+      (w.dataLayer ??= []).push({ event });
+    },
+    erro: copy.networkError,
+  }));
+  const [state, action, pending] = useActionState(submitter.enviar, initialState);
+  const [erroGeralVisivel, setErroGeralVisivel] = useState(true);
   const [step, setStep] = useState(0);
   const [values, setValues] = useState(emptyValues);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
@@ -28,6 +38,7 @@ export function DemoForm() {
   const change = (field: Field, value: string) => {
     setValues(previous => ({ ...previous, [field]: value }));
     setErrors(previous => ({ ...previous, [field]: undefined }));
+    setErroGeralVisivel(false);
   };
   const next = () => {
     if (!values[question.name]) {
@@ -45,13 +56,24 @@ export function DemoForm() {
     </div>;
   }
 
-  return <form action={action} noValidate aria-busy={pending} className="demo-quiz rounded-[28px] bg-white p-6 text-[#14251c] shadow-xl sm:p-8"
+  // Sem `action` no <form>: o React 19 reseta o formulário após cada resposta
+  // do servidor, o que desmarcava as opções do quiz e a autorização no DOM
+  // (o estado continuava preenchido) e o reenvio chegava vazio ao servidor.
+  // O envio sai do estado, a fonte única dos valores.
+  return <form method="post" noValidate aria-busy={pending} className="demo-quiz rounded-[28px] bg-white p-6 text-[#14251c] shadow-xl sm:p-8"
     onSubmit={event => {
-      if (pending) { event.preventDefault(); return; }
-      if (step < 3) { event.preventDefault(); next(); return; }
+      event.preventDefault();
+      if (pending) return;
+      if (step < 3) { next(); return; }
       const result = demoSchema.safeParse(values);
-      if (!result.success) {
-        event.preventDefault();
+      if (result.success) {
+        const data = new FormData();
+        for (const [field, value] of Object.entries(values)) data.set(field, value);
+        data.set("empresa", String(new FormData(event.currentTarget).get("empresa") ?? ""));
+        if (!submitter.reservar()) return;
+        setErroGeralVisivel(true);
+        startTransition(() => action(data));
+      } else {
         const found: Partial<Record<Field, string>> = {};
         for (const issue of result.error.issues) found[issue.path[0] as Field] ??= issue.message;
         setErrors(found);
@@ -83,7 +105,7 @@ export function DemoForm() {
         {(["name", "email", "whatsapp", "creci"] as const).map(name => <div key={name} className={name === "name" || name === "email" ? "sm:col-span-2" : ""}>
           <label htmlFor={`${ids}-${name}`} className="mb-2 block text-sm font-medium">{copy.fields[name].label}{name === "creci" ? " (opcional)" : ""}</label>
           <input id={`${ids}-${name}`} name={name} value={values[name]} onChange={event => change(name, event.target.value)} type={name === "email" ? "email" : name === "whatsapp" ? "tel" : "text"} autoComplete={name === "whatsapp" ? "tel" : name === "creci" ? "off" : name} placeholder={copy.fields[name].placeholder} required={name !== "creci"} maxLength={name === "name" ? 120 : name === "email" ? 160 : 40} aria-invalid={Boolean(errors[name] || state.fieldErrors?.[name])} aria-describedby={errors[name] || state.fieldErrors?.[name] ? `${ids}-${name}-error` : undefined} className="min-h-12 w-full rounded-xl border border-[#ccd6d0] bg-white px-3 text-base text-[#14251c] placeholder:text-[#67776e]" />
-          {(errors[name] || state.fieldErrors?.[name]) && <p id={`${ids}-${name}-error`} className="mt-1 text-sm text-[#a52424]">{errors[name] || state.fieldErrors?.[name]}</p>}
+          {(errors[name] || state.fieldErrors?.[name]) && <p role="alert" id={`${ids}-${name}-error`} className="mt-1 text-sm text-[#a52424]">{errors[name] || state.fieldErrors?.[name]}</p>}
         </div>)}
       </div>
       <div className="mt-5">
@@ -95,7 +117,7 @@ export function DemoForm() {
         <p id={`${ids}-consent-help`} className="mt-3 text-xs leading-relaxed text-[#56625c]">Você pode revogar esta autorização a qualquer momento, respondendo ao nosso contato ou escrevendo para <a href="mailto:uselottiapp@gmail.com" className="underline">uselottiapp@gmail.com</a>.</p>
       </div>
     </div>
-    {state.status === "error" && <p role="alert" className="mt-4 text-sm text-[#a52424]">{state.message}</p>}
+    {state.status === "error" && erroGeralVisivel && <p role="alert" className="mt-4 text-sm text-[#a52424]">{state.message}</p>}
     <div className="mt-6 flex items-center gap-3">
       {step > 0 && <button type="button" disabled={pending} onClick={() => goTo(step - 1)} className="flex min-h-12 items-center gap-1 rounded-full px-3 text-sm font-medium disabled:opacity-50"><ArrowLeft size={16} aria-hidden="true" />Voltar</button>}
       <button key={step === 3 ? "submit" : "next"} type={step === 3 ? "submit" : "button"} onClick={step < 3 ? event => { event.preventDefault(); next(); } : undefined} disabled={pending} className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#093323] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#155239] disabled:opacity-60">

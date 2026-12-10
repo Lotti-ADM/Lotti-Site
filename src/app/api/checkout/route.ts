@@ -7,6 +7,7 @@ import {
   createAbacatePayTransparentPix,
   createAbacatePayCheckoutSession,
   getAbacatePayTransparentStatus,
+  abacatePayProntoParaCobrar,
 } from "@/lib/abacatepay/server";
 import { checkoutPlans, planPrice } from "@/lib/checkout/catalog";
 import { consumeCheckoutRateLimit, createCheckoutOrder, getCheckoutOrder, tokensMatch, updateCheckoutOrder } from "@/lib/checkout/repository";
@@ -58,10 +59,12 @@ export async function POST(request: NextRequest) {
 
   const isAbacate = isAbacatePayConfigured() && (process.env.CHECKOUT_GATEWAY === "abacatepay" || !isAsaasConfigured());
 
-  if (!isAbacate) {
-    if (!isAsaasConfigured() || !isLottiApiConfigured() || !process.env.ASAAS_WEBHOOK_TOKEN) {
+  if (isAbacate) {
+    if (!abacatePayProntoParaCobrar(process.env)) {
       return notConfigured();
     }
+  } else if (!isAsaasConfigured() || !isLottiApiConfigured() || !process.env.ASAAS_WEBHOOK_TOKEN) {
+    return notConfigured();
   }
 
   const rateSecret = process.env.ASAAS_WEBHOOK_TOKEN || process.env.ABACATEPAY_API_KEY || "lotti-checkout-rate-limit";

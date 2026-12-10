@@ -1,5 +1,6 @@
 import type { BillingCycle, CheckoutPlan, PlanCode } from "@/lib/checkout/catalog";
 import { digitsOnly } from "@/lib/checkout/validation";
+import { readLottiApiConfig } from "@/lib/lotti-api/core";
 
 const ABACATEPAY_API_BASE = "https://api.abacatepay.com/v2";
 
@@ -20,6 +21,16 @@ export function getAbacatePayApiKey(): string {
 
 export function isAbacatePayConfigured(): boolean {
   return Boolean(getAbacatePayApiKey());
+}
+
+/**
+ * Só cobra se o pagamento puder virar conta: chave da AbacatePay, API da Lotti (sem ela o pedido
+ * ficaria só na memória do processo) e secret do webhook com 32+ caracteres (sem ele todo webhook
+ * responde 503 e o cliente paga sem conta).
+ */
+export function abacatePayProntoParaCobrar(env: Record<string, string | undefined>): boolean {
+  const secret = env.ABACATEPAY_WEBHOOK_SECRET?.trim() ?? "";
+  return Boolean(env.ABACATEPAY_API_KEY?.trim()) && readLottiApiConfig(env) !== null && secret.length >= 32;
 }
 
 export type AbacatePayCustomerInput = {
@@ -123,6 +134,9 @@ export async function createAbacatePayTransparentPix(params: {
         cellphone: digitsOnly(params.customer.cellphone),
       },
       description: `Assinatura Lotti - ${params.plan.name}`,
+      // Dentro de "data": o topo do corpo não aceita outros campos. Volta no webhook transparent.completed.
+      externalId: params.orderId,
+      metadata: { orderId: params.orderId },
     },
   };
 
@@ -209,8 +223,11 @@ export async function createAbacatePayCheckoutSession(params: {
     throw new AbacatePayError(`Produto não configurado para o plano ${params.plan.code} (${params.billingCycle})`, 400);
   }
 
+  // Sem "frequency": o schema de criação não aceita esse campo (só aparece na resposta).
+  // externalId/metadata voltam no webhook checkout.completed e ligam o pagamento ao pedido.
   const payload = {
-    frequency: "ONE_TIME",
+    externalId: params.orderId,
+    metadata: { orderId: params.orderId },
     methods: ["CARD", "PIX"],
     items: [
       {

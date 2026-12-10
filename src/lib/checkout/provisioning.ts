@@ -1,8 +1,7 @@
 import "server-only";
 
-import type { AsaasPayment } from "@/lib/asaas/server";
 import { getLottiApi } from "@/lib/lotti-api/server";
-import { checkoutApi } from "@/lib/lotti-api/checkout";
+import { checkoutApi, type CheckoutPayment } from "@/lib/lotti-api/checkout";
 import type { CheckoutOrder } from "./repository";
 
 // O acesso nasce no login da plataforma, pela API da Lotti: a conta é criada sem senha
@@ -11,7 +10,7 @@ import type { CheckoutOrder } from "./repository";
 // criar senha (GET /api/checkout/status → passwordSetupUrl).
 
 /** Renovação, atraso, estorno e chargeback: aplica na conta já ligada ao pedido. */
-export async function applyPayment(order: CheckoutOrder, payment: AsaasPayment): Promise<void> {
+export async function applyPayment(order: CheckoutOrder, payment: CheckoutPayment): Promise<void> {
   await checkoutApi(getLottiApi()).applyPayment(order.id, payment);
 }
 
@@ -21,6 +20,6 @@ export async function applyPayment(order: CheckoutOrder, payment: AsaasPayment):
  * (PROVISIONING_BUSY, ACCOUNT_EMAIL_MISMATCH...); a API solta a reserva com
  * PROVISIONING_RETRY para a próxima entrega do webhook.
  */
-export async function provisionPaidOrder(order: CheckoutOrder, payment: AsaasPayment): Promise<void> {
+export async function provisionPaidOrder(order: CheckoutOrder, payment: CheckoutPayment): Promise<void> {
   await checkoutApi(getLottiApi()).provisionOrder(order.id, payment);
 }
